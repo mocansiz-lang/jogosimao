@@ -143,8 +143,35 @@ void Gerenciador_Colisoes::tratarColisoesJogsInimgs()
     }
 }
 
+void Gerenciador_Colisoes::tratarColisoesProjsInimgs()
+{
+    if (player1 == nullptr)
+    {
+        return;
+    }
+
+    for (Projetil* proj : player1->getProjeteis())
+    {
+        if (proj == nullptr || !proj->isAtivo())
+        {
+            continue;
+        }
+
+        for (Inimigo* inimigo : LIs)
+        {
+            if (inimigo != nullptr && inimigo->estaVivo() && verificarColisao(proj, inimigo))
+            {
+                inimigo->tomarDano(proj->getDano());
+                proj->desativar();
+                break;
+            }
+        }
+    }
+}
+
 void Gerenciador_Colisoes::executar()
 {
     tratarColisoesJogsParedes();
     tratarColisoesJogsInimgs();
+    tratarColisoesProjsInimgs();
 }

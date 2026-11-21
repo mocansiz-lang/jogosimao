@@ -39,6 +39,7 @@ void Jogo::iniciar()
 {
     jogador.setNumVidas(10);
     jogador.setPoint(375.f, 620.f);
+    jogador.limparProjeteis();
     menua = false;
 }
 
@@ -145,6 +146,13 @@ void Jogo::executar()
             GG.getWindow()->clear(sf::Color::Black);
 
             jogador.desenhar();
+            for (Projetil* proj : jogador.getProjeteis())
+            {
+                if (proj != nullptr && proj->isAtivo())
+                {
+                    proj->desenhar();
+                }
+            }
             if (claude.estaVivo()) claude.desenhar();
             if (gemini.estaVivo()) gemini.desenhar();
             if (copilot.estaVivo()) copilot.desenhar();

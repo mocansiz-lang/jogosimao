@@ -6,6 +6,7 @@ class Ente //classe abstrata pura, pode ser menu, fase ou entidade
 protected:
     int id;
     static int contId; //nao ta no uml, pela minha interpretacao de id faz sentido exisitir
+
     static GerenciadorGrafico* pGG;
     //no uml tem um ponteiro tipo Figura, imagino q isso seja a textura do Ente
     sf::Drawable* pFig;

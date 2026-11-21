@@ -18,6 +18,7 @@ public:
     void tratarColisoesJogsObstacs();
     void tratarColisoesJogsParedes();
     void tratarColisoesJogsInimgs();
+    void tratarColisoesProjsInimgs();
 
     void executar();
 };

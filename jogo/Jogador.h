@@ -1,5 +1,7 @@
 #pragma once
 #include "Personagem.h"
+#include "Projetil.h"
+#include <vector>
 
 class Jogador :
     public Personagem
@@ -7,10 +9,16 @@ class Jogador :
 private:
     sf::CircleShape circulo;
     int cooldownDano;
+    sf::Vector2f ultimaDirecao;
+    sf::Clock clockDisparo;
+    std::vector<Projetil*> projeteis;
 
 public:
     Jogador();
+    ~Jogador();
     void mover();
+    void atirar();
+    void limparProjeteis();
     void executar();
     void salvar();
     void tomarDano(int dano);
@@ -21,4 +29,5 @@ public:
         return circulo.getGlobalBounds();
     }
     sf::CircleShape& getCirculo() { return circulo; }
+    std::vector<Projetil*>& getProjeteis() { return projeteis; }
 };
