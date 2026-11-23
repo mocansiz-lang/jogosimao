@@ -1,0 +1,22 @@
+#pragma once
+#include "Fase.h"
+
+class Fase1 : public Fase
+{
+private:
+    const int maxInimMedios;
+
+protected:
+    void criarInimFaceis();
+    void criarInimMedios();
+
+    void criarObstFaceis();
+    void criarObstMedios();
+
+    void criarInimigos();
+    void criarObstaculo();
+
+public:
+    Fase1(Gerenciador_Colisoes* gerenciador);
+    ~Fase1();
+};
