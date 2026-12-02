@@ -242,7 +242,6 @@ void Jogo::iniciar(int faseSelecionada, int numeroJogadores)
         return;
     }
 
-    // Se o carregamento falhar, descarta qualquer estado parcial.
     GC.limpar();
 
     delete fase;
@@ -273,7 +272,6 @@ void Jogo::iniciar(int faseSelecionada, int numeroJogadores)
 
 void Jogo::menub()
 {
-    // Salva o estado antes de destruir a fase.
     salvarJogo();
 
     GC.limpar();
